@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1> Home Page... </h1>
+
+    <table>
+        <thead>
+            <tr >
+                <th style="padding-right: 20%;"> Name </th>
+                <th> CLG Id </th>
+                <th> Location </th>
+                <th> branch </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in details %}
+            <tr>
+                <td> {{i.name}} </td> 
+                <td> {{i.userid}} </td>
+                <td> {{i.location}} </td>
+                <td> {{i.branch}} </td>
+                <td><a href="{% url 'update' i.id  %}" ><button> edit </button></a></td>
+                <td><a href="{% url 'delete' i.id  %}" ><button> delete </button></a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'create' %}"><button style="margin-top: 20px; margin-left: 15vh;"> Create </button></a>
+
+</body>
+</html>

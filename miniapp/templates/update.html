@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1> Hello Update... </h1>
+
+    <form method="POST" action="{% url 'update' record.id %}">
+        {% csrf_token %}
+        <input type="text" name="name" value="{{record.name}}">
+        <input type="text" name="userid" value="{{record.userid}}">
+        <input type="text" name="location" value="{{record.location}}">
+        <input type="text" name="branch" value="{{record.branch}}">
+        <button type="submit"> Update </button>
+    </form>
+
+</body>
+</html>
